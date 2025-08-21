@@ -1,0 +1,23 @@
+version: "3.8"
+
+services:
+    app:
+        build: .
+        volumes:
+            - ./src:/var/www/html
+        ports:
+            - "8000:80"
+
+    db:
+        image: mysql:8.0
+        container_name: mysql_db
+        environment:
+            MYSQL_ROOT_PASSWORD: my-secret-password
+            MYSQL_DATABASE: my_database
+            MYSQL_USER: user
+            MYSQL_PASSWORD: user-password
+        volumes:
+            - db_data:/var/lib/mysql
+
+volumes:
+    db_data:
